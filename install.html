@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>근무표 설치</title>
+<meta name="description" content="근무표 앱을 아이폰·안드로이드 휴대폰에 설치하는 곳">
+<meta name="theme-color" content="#17161d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="근무표">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap">
+<style>
+/* VOICE  friendly, step-by-step: anyone on the team should finish in under a minute
+   IDEA   the app's own icon and calendar colours on a printed "how to install" card
+   PICTURE the phone-specific steps, numbered large, with the real button shapes drawn
+   COLOUR white / near-black ink with the shift colours as accents (green 주, rose 야, yellow 휴, blue F)
+   TYPE   IBM Plex Sans KR 700 for headings and step numbers + system Korean UI font
+   LAYOUT one column up to 560px: app card → device tabs → steps → QR & link */
+:root{color-scheme:light dark;--bg:#fff;--ink:#17161d;--mute:#676672;--line:#e6e5ec;--soft:#f5f4f8;--card:#fff;--g:#2E9E5B;--r:#E0506E;--y:#D9A400;--b:#3B7DD8;--warn:#ef6c00}
+@media (prefers-color-scheme:dark){:root{--bg:#111115;--ink:#f0eff5;--mute:#a6a5b0;--line:#2b2a33;--soft:#1a1a20;--card:#17171c}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.disp{font-family:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(16px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+button,a{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.app img{width:84px;height:84px;border-radius:22px;box-shadow:0 6px 20px rgba(20,18,30,.18)}
+.app h1{font-size:clamp(32px,9vw,44px);line-height:1.05;margin:0}
+.app p{margin:4px 0 0;color:var(--mute)}
+.strip{display:flex;gap:6px;margin:18px 0 0}
+.strip i{flex:1;height:8px;border-radius:9px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:24px;padding:4px;background:var(--soft);border-radius:16px}
+.tabs button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.card h2{font-size:22px;margin:0 0 4px}
+.card .lead{margin:0 0 14px;color:var(--mute)}
+.warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps .n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;font-size:22px}
+ol.steps .t{display:block;font-size:17px;font-weight:700}
+ol.steps .s{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.key{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;margin:4px 2px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-weight:700;font-size:15px;white-space:nowrap;vertical-align:middle}
+.key svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.wide{width:100%}
+.btn svg{width:22px;height:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:18px 0 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.share{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.qr{width:148px;height:148px;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.qr svg{display:block;width:100%;height:100%}
+.url{font-size:14px;word-break:break-all;color:var(--mute);margin:6px 0 10px}
+.share.noqr{grid-template-columns:minmax(0,1fr)}
+@media (max-width:420px){.share{grid-template-columns:minmax(0,1fr)}.qr{margin:0 auto}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="app">
+    <img src="icons/icon-192.png" alt="" width="84" height="84">
+    <div><h1 class="disp">근무표</h1><p>근무표(엑셀·캡처 사진)를 올리면 내 근무를 달력으로 보여 주는 앱</p></div>
+  </header>
+  <div class="strip" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--r)"></i><i style="background:var(--y)"></i><i style="background:var(--b)"></i></div>
+
+  <section class="card" id="installed" hidden>
+    <h2 class="disp">이미 설치되어 있어요</h2>
+    <p class="lead">홈 화면의 근무표 아이콘으로 열면 돼요.</p>
+    <a class="btn pri wide" href="./">앱 열기</a>
+  </section>
+
+  <section class="card warn" id="inapp" hidden>
+    <h2 class="disp">이 화면에서는 설치가 안 돼요</h2>
+    <p class="lead" id="inapp-lead">카카오톡 같은 앱 안의 브라우저에서는 설치할 수 없어요. 휴대폰 기본 브라우저로 열어 주세요.</p>
+    <button class="btn pri wide" id="open-ext" hidden>기본 브라우저로 열기</button>
+    <p class="note" id="inapp-how">오른쪽 아래(또는 위) <b>⋯</b> 메뉴 → <b id="inapp-browser">다른 브라우저로 열기</b></p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="기기 고르기">
+    <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="false">아이폰</button>
+    <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false">안드로이드</button>
+    <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false">PC</button>
+  </div>
+
+  <section class="card" role="tabpanel" id="p-ios" aria-labelledby="t-ios" hidden>
+    <h2 class="disp">아이폰에 설치</h2>
+    <p class="lead"><b>Safari</b>로 이 페이지를 연 뒤 따라 하세요. 30초면 끝나요.</p>
+    <ol class="steps">
+      <li><span class="n disp" style="background:var(--g)">1</span><div><span class="t">아래쪽 공유 버튼 누르기</span>
+        <span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H16"/></svg>공유</span>
+        <span class="s">버튼이 안 보이면 오른쪽 아래 <b>⋯</b> 를 누르고 공유를 고르세요.</span></div></li>
+      <li><span class="n disp" style="background:var(--r)">2</span><div><span class="t">목록을 내려 ‘홈 화면에 추가’</span>
+        <span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>홈 화면에 추가</span></div></li>
+      <li><span class="n disp" style="background:var(--b)">3</span><div><span class="t">오른쪽 위 ‘추가’</span><span class="s">홈 화면에 근무표 아이콘이 생기고, 앱처럼 열려요.</span></div></li>
+    </ol>
+    <p class="note">아이폰은 애플 정책상 앱 파일을 직접 설치할 수 없어서, 이렇게 홈 화면에 추가하는 방식으로 설치해요. 근무표는 이 휴대폰 안에만 저장돼요.</p>
+  </section>
+
+  <section class="card" role="tabpanel" id="p-and" aria-labelledby="t-and" hidden>
+    <h2 class="disp">안드로이드에 설치</h2>
+    <p class="lead" id="and-lead">버튼 하나로 설치돼요.</p>
+    <button class="btn pri wide" id="pwa-install" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>앱 설치</button>
+    <ol class="steps" id="and-steps">
+      <li><span class="n disp" style="background:var(--g)">1</span><div><span class="t">Chrome 오른쪽 위 ⋮ 메뉴</span><span class="s">삼성 인터넷은 아래쪽 ≡ 메뉴</span></div></li>
+      <li><span class="n disp" style="background:var(--r)">2</span><div><span class="t">‘앱 설치’ 또는 ‘홈 화면에 추가’</span><span class="s">삼성 인터넷: ‘현재 페이지 추가’ → ‘홈 화면’</span></div></li>
+      <li><span class="n disp" style="background:var(--b)">3</span><div><span class="t">‘설치’</span><span class="s">앱 목록과 홈 화면에 근무표가 생겨요.</span></div></li>
+    </ol>
+    <div id="apk" hidden>
+      <div class="or">또는 설치 파일(APK)로</div>
+      <a class="btn wide" id="apk-link" href="shiftboard.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5"/></svg>APK 파일 받기 <span id="apk-size" style="font-weight:500"></span></a>
+      <p class="note">받은 파일을 열고 ‘출처를 알 수 없는 앱’을 허용한 뒤 설치하세요. Play 프로텍트 안내가 나오면 ‘무시하고 설치’를 누르면 돼요. 설치가 막히는 휴대폰이면 위 방법으로 설치하세요.</p>
+    </div>
+  </section>
+
+  <section class="card" role="tabpanel" id="p-pc" aria-labelledby="t-pc" hidden>
+    <h2 class="disp">휴대폰으로 QR을 찍으세요</h2>
+    <p class="lead" id="pc-lead">휴대폰 카메라로 아래 QR을 찍으면 이 설치 페이지가 열려요. PC에서는 바로 써도 돼요.</p>
+    <a class="btn pri" href="./">PC에서 바로 쓰기</a>
+  </section>
+
+  <section class="card" id="share-card">
+    <div class="share" id="share-box">
+      <div class="qr" id="qr" role="img" aria-label="설치 페이지 QR 코드"></div>
+      <div>
+        <h2 class="disp" style="font-size:19px">팀원에게 보내기</h2>
+        <p class="url" id="url"></p>
+        <div class="row" style="margin-top:0">
+          <button class="btn pri" id="share" hidden>공유하기</button>
+          <button class="btn" id="copy">주소 복사</button>
+          <a class="btn" href="./">앱 열기</a>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="share-note">카카오톡 단톡방에 이 주소를 올리면 각자 열어서 설치할 수 있어요.</p>
+  </section>
+</main>
+<div id="toast-root" aria-live="polite"></div>
+<script src="vendor/qrcode/qrcode.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isKakao = /KAKAOTALK/i.test(ua);
+  const inApp = isKakao || /NAVER\(inapp|Instagram|FBAN|FBAV|\bLine\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const pageUrl = location.href.split('#')[0].split('?')[0];
+  const isNative = !!window.ShiftboardAndroid;   // 안드로이드 설치 앱(APK) 안에서 열림
+  const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); // 이 컴퓨터에서만 열리는 주소
+
+  const toast = msg => { const r = $('#toast-root'); r.innerHTML = ''; const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; r.appendChild(d); setTimeout(() => { r.innerHTML = ''; }, 2600); };
+
+  // 기기별 탭
+  const tabs = { ios: ['#t-ios', '#p-ios'], and: ['#t-and', '#p-and'], pc: ['#t-pc', '#p-pc'] };
+  const show = key => { for (const [k, [t, p]] of Object.entries(tabs)) { $(t).setAttribute('aria-selected', String(k === key)); $(p).hidden = k !== key; } };
+  for (const k of Object.keys(tabs)) $(tabs[k][0]).addEventListener('click', () => show(k));
+  show(isIOS ? 'ios' : isAndroid ? 'and' : 'pc');
+
+  if (standalone) $('#installed').hidden = false;
+
+  // 설치 파일(APK)로 깐 앱 안: 설치 안내 대신 '설치돼 있음'만
+  if (isNative) {
+    $('#installed').hidden = false;
+    $('#installed h2').textContent = '이 휴대폰에는 설치돼 있어요';
+    $('#installed .lead').textContent = '설치 파일(APK)로 깐 근무표 앱이에요.';
+    $('.tabs').hidden = true;
+    for (const [, p] of Object.values(tabs)) $(p).hidden = true;
+    $('#share-card').hidden = true;
+  }
+
+  // 카카오톡 등 앱 안 브라우저: 기본 브라우저로 넘기기
+  if (inApp && !standalone && !isNative) {
+    $('#inapp').hidden = false;
+    $('#inapp-browser').textContent = isIOS ? 'Safari로 열기' : '다른 브라우저로 열기';
+    if (isKakao) {
+      $('#inapp-lead').textContent = '카카오톡 안의 화면에서는 설치할 수 없어요. 아래 버튼으로 ' + (isIOS ? 'Safari' : '기본 브라우저') + '에서 열어 주세요.';
+      const b = $('#open-ext'); b.hidden = false; b.textContent = (isIOS ? 'Safari' : '기본 브라우저') + '로 열기';
+      b.addEventListener('click', () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(pageUrl); });
+    }
+  }
+
+  // 안드로이드 Chrome: 바로 설치 버튼
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferred = e;
+    $('#pwa-install').hidden = false; $('#and-steps').hidden = true;
+    $('#and-lead').textContent = '버튼 하나로 설치돼요.';
+  });
+  $('#pwa-install').addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { const r = await deferred.userChoice; if (r && r.outcome === 'accepted') toast('설치했어요. 홈 화면에서 열어 보세요.'); } catch (e) { }
+    deferred = null; $('#pwa-install').hidden = true; $('#and-steps').hidden = false;
+  });
+  if (!isAndroid) $('#and-lead').textContent = '안드로이드 휴대폰의 Chrome에서 이 페이지를 열면 버튼 하나로 설치돼요.';
+  else $('#and-lead').textContent = 'Chrome에서 아래 순서로 설치하세요.';
+  window.addEventListener('appinstalled', () => toast('설치했어요. 홈 화면에서 열어 보세요.'));
+
+  // APK가 함께 올라가 있으면 내려받기 단추
+  fetch('shiftboard.apk', { method: 'HEAD', cache: 'no-store' }).then(r => {
+    if (!r.ok) return;
+    const n = +r.headers.get('content-length');
+    if (n) $('#apk-size').textContent = '(' + (n / 1048576).toFixed(1) + 'MB)';
+    $('#apk').hidden = false;
+  }).catch(() => { });
+
+  // QR 코드와 주소
+  if (isLocal) {
+    // file:// 이나 localhost 는 휴대폰에서 열 수 없으니 QR 대신 안내
+    $('#qr').hidden = true; $('#url').hidden = true; $('#share-box').classList.add('noqr'); $('#copy').hidden = true;
+    $('#share-note').textContent = '지금 주소는 이 컴퓨터에서만 열려서 휴대폰으로 보낼 수 없어요. web 폴더를 인터넷 주소(GitHub Pages 등)에 올리면 여기에 QR 코드와 주소가 생겨요.';
+    $('#pc-lead').textContent = '인터넷 주소에 올린 뒤 이 페이지를 열면 휴대폰으로 찍을 QR 코드가 생겨요. PC에서는 바로 써도 돼요.';
+  } else {
+    $('#url').textContent = pageUrl;
+    if (navigator.share) {
+      const b = $('#share'); b.hidden = false;
+      b.addEventListener('click', async () => {
+        try { await navigator.share({ title: '근무표 설치', text: '근무표 앱 설치 주소예요. 열어서 순서대로 따라 하면 1분이면 끝나요.', url: pageUrl }); } catch (e) { }
+      });
+    }
+  }
+  if (!isLocal) try {
+    const q = qrcode(0, 'M'); q.addData(pageUrl); q.make();
+    $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } catch (e) { $('#qr').hidden = true; }
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pageUrl); toast('주소를 복사했어요.'); }
+    catch (e) { const t = document.createElement('textarea'); t.value = pageUrl; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast('주소를 복사했어요.'); } catch (x) { toast(pageUrl); } t.remove(); }
+  });
+}
+</script>
+</body>
+</html>
